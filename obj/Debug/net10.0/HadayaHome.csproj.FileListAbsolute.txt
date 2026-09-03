@@ -169,3 +169,4 @@ F:\Backend Projects\HadayaHome\HadayaHome\bin\Debug\net10.0\Microsoft.AspNetCore
 F:\Backend Projects\HadayaHome\HadayaHome\bin\Debug\net10.0\Swashbuckle.AspNetCore.Swagger.dll
 F:\Backend Projects\HadayaHome\HadayaHome\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerGen.dll
 F:\Backend Projects\HadayaHome\HadayaHome\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+F:\Backend Projects\HadayaHome\HadayaHome\obj\Debug\net10.0\HadayaHome.sourcelink.json

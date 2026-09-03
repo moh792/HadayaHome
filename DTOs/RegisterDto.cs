@@ -22,5 +22,6 @@ namespace DTOs
         [Required]
         [Compare("Password")]
         public string? ConfirmPassword { get; set; }
+        public string? roleName { get; set; }
     }
 }

@@ -37,8 +37,8 @@ namespace Controllers
             return Ok(product);
         }
 
-        [HttpPost]
-        [Authorize]
+        [HttpPost ("admin")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> CreateProduct([FromBody] createProductDto dto)
         {
             if (!ModelState.IsValid)
@@ -48,8 +48,8 @@ namespace Controllers
             return CreatedAtAction(nameof(GetProductById), new { id = (created?.ProductId ?? string.Empty) }, created);
         }
 
-        [HttpPut("{id}")]
-        [Authorize]
+        [HttpPut("admin/{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> UpdateProduct(string id, [FromBody] UpdateProductDto dto)
         {
             if (!ModelState.IsValid)
@@ -59,8 +59,8 @@ namespace Controllers
             return NoContent();
         }
 
-        [HttpDelete("{id}")]
-        [Authorize]
+        [HttpDelete("admin/{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> DeleteProduct(string id)
         {
             await _productService.DeleteProductAsync(id);

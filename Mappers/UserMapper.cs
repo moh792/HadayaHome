@@ -12,7 +12,7 @@ namespace HadayaMapper
                 Id = model.Id,
                 Email = model.Email,
                 Name = model.Name,
-                PhoneNumber = model.phoneNumber,
+                PhoneNumber = model.PhoneNumber,
                 OrderCount = model.orders?.Count ?? 0
             };
         }
@@ -23,7 +23,7 @@ namespace HadayaMapper
                 model.Name = dto.Name;
             
             if (!string.IsNullOrEmpty(dto.PhoneNumber) && dto.PhoneNumber.Length == 11)
-                model.phoneNumber = dto.PhoneNumber;
+                model.PhoneNumber = dto.PhoneNumber;
         }
     }
 }

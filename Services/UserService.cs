@@ -10,11 +10,13 @@ namespace Services
     {
         private readonly UserManager<Customer> _userManager;
         private readonly SignInManager<Customer> _signInManager;
+        private readonly RoleManager<IdentityRole> _identityRole;
 
-        public UserService(IWorkFlow repo, UserManager<Customer> userManager, SignInManager<Customer> signInManager)
+        public UserService(IWorkFlow repo, UserManager<Customer> userManager, SignInManager<Customer> signInManager, RoleManager<IdentityRole> identityRole)
         {
             _userManager = userManager;
             _signInManager = signInManager;
+            _identityRole = identityRole;
         }
 
         public async Task<UserResponseDto> GetUserByIdAsync(string id)
@@ -58,10 +60,24 @@ namespace Services
                 UserName = dto.Email,
                 Email = dto.Email,
                 Name = dto.Name,
-                phoneNumber = dto.PhoneNumber
+                PhoneNumber = dto.PhoneNumber,
+                
             };
 
             var result = await _userManager.CreateAsync(user, dto.Password ?? string.Empty);
+            
+            if (result.Succeeded)
+{
+            if (!string.IsNullOrEmpty(dto.roleName))
+            {
+                if (!await _identityRole.RoleExistsAsync(dto.roleName))
+                {
+                    await _identityRole.CreateAsync(new IdentityRole(dto.roleName));
+                }
+                await _userManager.AddToRoleAsync(user, dto.roleName);
+            }
+}
+
             return result.Succeeded;
         }
 

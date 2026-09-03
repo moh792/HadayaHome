@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("HadayaHome")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ffe6be4aea1b940a3220f02c18f198283986edf0")]
 [assembly: System.Reflection.AssemblyProductAttribute("HadayaHome")]
 [assembly: System.Reflection.AssemblyTitleAttribute("HadayaHome")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
