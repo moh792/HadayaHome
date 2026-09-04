@@ -1,20 +1,23 @@
 using Data;
 using HadayaModels;
 using Repository;
+
 namespace Interfaces
 {
     public class WorkFlow : IWorkFlow
     {
         private readonly HadayaDbContext _context;
-        public IGenericRepository<Product> product {get;}
-        public IGenericRepository<Order> order {get;}
-        public IGenericRepository<CartItems> cartItem {get;}
+
+        public IGenericRepository<Product> product { get; }
+        public IOrderRepository order { get; }
+        public ICartItemRepository CartItem { get; }
+
         public WorkFlow(HadayaDbContext context)
         {
             _context = context;
             product = new GenericRepository<Product>(_context);
-            order = new GenericRepository<Order>(_context);
-            cartItem = new GenericRepository<CartItems>(_context);
+            order = new OrderRepository(_context);
+            CartItem = new CartItemRepository(_context);
         }
 
         public Task SavechangesAsync()
@@ -23,8 +26,8 @@ namespace Interfaces
         }
 
         public void Dispose()
-    {
-        _context.Dispose();
-    }
+        {
+            _context.Dispose();
+        }
     }
 }

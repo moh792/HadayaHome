@@ -17,15 +17,13 @@ namespace HadayaMapper
             };
         }
 
-        public static CartItems ToModel( int quant  ,Product product , Order orderr)
+        public static CartItems ToModel( int quant  ,Product productt )
         {
             return new CartItems
             {
-                product = product,
-                order = orderr,
-                OrderId = orderr.id,
-                unitPrice = product.price,
-                ProductId = product.id,
+                // product = productt,
+                unitPrice = productt.price,
+                ProductId = productt.id,
                 quantity = quant
             };
         }

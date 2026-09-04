@@ -30,7 +30,7 @@ namespace HadayaHome.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("id"));
 
-                    b.Property<int>("OrderId")
+                    b.Property<int?>("OrderId")
                         .HasColumnType("int");
 
                     b.Property<int>("ProductId")
@@ -323,8 +323,7 @@ namespace HadayaHome.Migrations
                     b.HasOne("HadayaModels.Order", "order")
                         .WithMany("cartItems")
                         .HasForeignKey("OrderId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("HadayaModels.Product", "product")
                         .WithMany()

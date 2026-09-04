@@ -23,7 +23,7 @@ namespace HadayaMapper
             return new Order
             {
                 Address = dto.Address,
-                paymentMethod = dto.PaymentMethod
+                paymentMethod = dto.PaymentMethod,
             };
         }
 

@@ -34,7 +34,7 @@ builder.Services.AddIdentity<Customer, IdentityRole>()
 builder.Services.AddEndpointsApiExplorer();
 
 builder.Services.AddSwaggerGen();
-
+builder.Services.AddAuthentication();
 builder.Services.AddAuthorization();
 
 builder.Services.AddScoped<IWorkFlow, WorkFlow>();

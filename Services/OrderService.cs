@@ -1,6 +1,7 @@
 using DTOs;
-using Interfaces;
 using HadayaMapper;
+using Interfaces;
+
 namespace Services
 {
     public class OrderService : IOrderService
@@ -14,11 +15,11 @@ namespace Services
 
         public async Task<OrderResponseDto> GetOrderByIdAsync(string id)
         {
-            var order = await _repo.order.GetByPublicIdAsync(o => o.orderNumber == id);
+            var order = await _repo.order.GetByOrderNumberAsync(id);
             if (order == null)
                 throw new InvalidOperationException("Order not found");
-                else
-                    return OrderMapper.ToDTO(order);
+
+            return OrderMapper.ToDTO(order);
         }
 
         public async Task<IEnumerable<OrderResponseDto>> ListAllOrdersAsync()
@@ -26,27 +27,34 @@ namespace Services
             var orders = await _repo.order.ListAllAsync();
             return orders.Select(OrderMapper.ToDTO);
         }
-        public async Task CreateOrderAsync(createOrderDto itemsDto/*, string userId*/)
+
+        public async Task CreateOrderAsync(createOrderDto itemsDto)
         {
-            
+            var order = OrderMapper.ToModel(itemsDto);
+            await _repo.order.AddAsync(order);
+            await _repo.SavechangesAsync();
         }
+
         public async Task UpdateOrderAsync(string id, updateStatus orderDto)
         {
-            var order = await _repo.order.GetByPublicIdAsync(o => o.orderNumber == id);
-            if (order == null  )
+            var order = await _repo.order.GetByOrderNumberAsync(id);
+            if (order == null)
                 throw new InvalidOperationException("Order not found");
-            if(!string.IsNullOrEmpty(orderDto.status) && order != null)
+
+            if (!string.IsNullOrWhiteSpace(orderDto.status))
             {
                 OrderMapper.updateStatus(order, orderDto.status);
                 await _repo.SavechangesAsync();
             }
         }
+
         public async Task DeleteOrderAsync(string id)
         {
-            var order = await _repo.order.GetByPublicIdAsync(o => o.orderNumber == id);
+            var order = await _repo.order.GetByOrderNumberAsync(id);
             if (order == null)
                 throw new InvalidOperationException("Order not found");
-            _repo.order.DeleteAsync(order);
+
+            await _repo.order.DeleteAsync(order);
             await _repo.SavechangesAsync();
         }
     }

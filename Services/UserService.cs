@@ -51,35 +51,40 @@ namespace Services
         }
 
         public async Task<bool> RegisterUserAsync(RegisterDto dto)
-        {
-            if (string.IsNullOrEmpty(dto.Email) || string.IsNullOrEmpty(dto.Password))
-                return false;
-
-            var user = new Customer
-            {
-                UserName = dto.Email,
-                Email = dto.Email,
-                Name = dto.Name,
-                PhoneNumber = dto.PhoneNumber,
-                
-            };
-
-            var result = await _userManager.CreateAsync(user, dto.Password ?? string.Empty);
-            
-            if (result.Succeeded)
 {
-            if (!string.IsNullOrEmpty(dto.roleName))
-            {
-                if (!await _identityRole.RoleExistsAsync(dto.roleName))
-                {
-                    await _identityRole.CreateAsync(new IdentityRole(dto.roleName));
-                }
-                await _userManager.AddToRoleAsync(user, dto.roleName);
-            }
-}
+    if (string.IsNullOrEmpty(dto.Email) || string.IsNullOrEmpty(dto.Password))
+        return false;
 
-            return result.Succeeded;
+    var user = new Customer
+    {
+        UserName = dto.Email,
+        Email = dto.Email,
+        Name = dto.Name,
+        PhoneNumber = dto.PhoneNumber,
+    };
+
+    var result = await _userManager.CreateAsync(user, dto.Password);
+
+    if (result.Succeeded)
+    {
+        // 1. تحديد الـ Role تلقائياً (الافتراضي Customer إلا لو أُرسلت Admin)
+        string targetRole = !string.IsNullOrEmpty(dto.roleName) && 
+                            dto.roleName.Equals("Admin", StringComparison.OrdinalIgnoreCase)
+                            ? "Admin" 
+                            : "Customer";
+
+        // 2. التأكد من وجود الـ Role وإنشائها إذا لم تكن موجودة
+        if (!await _identityRole.RoleExistsAsync(targetRole))
+        {
+            await _identityRole.CreateAsync(new IdentityRole(targetRole));
         }
+
+        // 3. إسناد الـ Role للمستخدم
+        await _userManager.AddToRoleAsync(user, targetRole);
+    }
+
+    return result.Succeeded;
+}
 
         public async Task<bool> LoginUserAsync(LoginDto dto)
         {

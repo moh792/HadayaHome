@@ -4,9 +4,9 @@ namespace Interfaces
 {
     public interface IWorkFlow : IDisposable
     {
-        IGenericRepository<Product> product {get;}
-        IGenericRepository<Order> order {get;}
-        IGenericRepository<CartItems> cartItem {get;}
-        public Task SavechangesAsync();
+        IGenericRepository<Product> product { get; }
+        IOrderRepository order { get; }
+        ICartItemRepository CartItem { get; }
+        Task SavechangesAsync();
     }
 }
